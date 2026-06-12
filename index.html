@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>LiveStream+ | Broadcast & Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="logo" onclick="navigateTo('home')">
+    <i class="fas fa-video"></i>
+    <h1>LiveStream<span style="color:#e63946;">+</span></h1>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link" onclick="navigateTo('home')" id="navHome">Home</div>
+    <div class="nav-link" onclick="navigateTo('stream')" id="navStream">Live Studio</div>
+    <div id="authNavSection">
+      <button class="btn-secondary" id="showLoginModalBtn" style="padding: 0.4rem 1.2rem;"><i class="fas fa-sign-in-alt"></i> Login / Register</button>
+    </div>
+    <div id="userNavSection" class="user-badge hidden">
+      <span id="navUsername"></span>
+      <button class="logout-btn" id="navLogoutBtn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="pages-container">
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active-page">
+    <div class="hero">
+      <h1>Go Live. Connect. Engage.</h1>
+      <p>Stream high-quality video, chat in real-time, and build your audience instantly.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" onclick="quickStartBroadcast()"><i class="fas fa-broadcast-tower"></i> Start Streaming</button>
+        <button class="btn btn-secondary" onclick="openAuthModal()"><i class="fas fa-comments"></i> Join as Viewer</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature-card"><i class="fas fa-video"></i><h3>Live Broadcasting</h3><p>HD video streaming with WebRTC technology</p></div>
+      <div class="feature-card"><i class="fas fa-comments"></i><h3>Real-Time Chat</h3><p>Engage with your audience instantly</p></div>
+      <div class="feature-card"><i class="fas fa-users"></i><h3>Audience Interaction</h3><p>Build community, get reactions</p></div>
+    </div>
+  </div>
+
+  <!-- STREAM PAGE -->
+  <div id="streamPage" class="page">
+    <div class="stream-layout">
+      <div class="video-panel">
+        <div class="video-container">
+          <video id="remoteVideo" autoplay playsinline muted></video>
+          <div id="localPreviewWrapper" class="local-preview hidden">
+            <video id="localVideo" autoplay playsinline muted></video>
+          </div>
+        </div>
+        <div class="stream-controls">
+          <button id="startBroadcastBtn" class="ctrl-btn success"><i class="fas fa-play-circle"></i> Start Live Stream</button>
+          <button id="stopBroadcastBtn" class="ctrl-btn danger"><i class="fas fa-stop-circle"></i> Stop Stream</button>
+          <div class="status-badge" id="streamStatus">
+            <i class="fas fa-circle" style="color:#6c757d; font-size: 0.7rem;"></i> Offline
+          </div>
+        </div>
+        <div class="info-note" id="streamInfoMsg">✨ Login as Broadcaster to start streaming, or login as Viewer to watch live streams</div>
+      </div>
+      <div class="chat-panel">
+        <div class="chat-header"><i class="fas fa-comments"></i> Live Chat <span id="chatUserCount" style="float:right;">👥 0</span></div>
+        <div class="chat-messages" id="chatMessages"><div class="message"><strong>🤖 System</strong><span> Welcome! Login to join the chat.</span></div></div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
+          <button id="sendMsgBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+  <div class="auth-form">
+    <h2 id="authTitle">Login</h2>
+    <input type="text" id="authUsername" placeholder="Username" autocomplete="off">
+    <input type="password" id="authPassword" placeholder="Password">
+    <select id="authRole">
+      <option value="viewer">👀 Join as Viewer</option>
+      <option value="broadcaster">🎥 Register as Broadcaster</option>
+    </select>
+    <button id="authSubmitBtn" class="btn btn-primary">Login</button>
+    <div class="switch-auth" id="switchAuthText">Don't have an account? <span>Register</span></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
